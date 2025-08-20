@@ -1,0 +1,90 @@
+#include <iostream>
+#include <fstream>
+#include <iomanip>
+using namespace std;
+
+struct Dato {
+    unsigned int Id ; // Id único por estudiante
+    char Nombre [50]; // Arreglo de char para nombre y apellido
+    char Fecha_Nacimiento [11]; // Fecha de nacimiento del estudiante
+    int Notas [3]; // Arreglo con las notas de cada evaluación
+    char Curso [7]; // Sigla del curso, en formato INF134 por ejemplo 
+    unsigned short VTR; // Veces que alguien ha rendido el ramo(1 -3) 
+};
+
+Dato * Leer_Archivo ( const string & nombre_archivo ) {  /*fun1*/
+    ifstream fp; //stream del archivo
+    fp.open(nombre_archivo, ios::binary);
+    if(!fp.is_open()) return 0;
+
+    unsigned int N = 0;                               // cantidad de registros
+    fp.read((char*)&N, sizeof(unsigned int));
+    if(!fp || N == 0){ fp.close(); return 0; }
+
+    Dato* datos = new Dato[N];                        // memoria dinámica
+    fp.read((char*)datos, sizeof(Dato) * N);          // leer N registros
+    if(!fp){ delete[] datos; fp.close(); return 0; }
+
+    fp.close();
+    return datos;  
+};
+
+/*fun2*/void Eliminar_Duplicados ( Dato *& datos , int & cantidad_datos ) {};
+/*fun3*/void Agregar_Alumno ( Dato *& datos , Dato Alumno_nuevo ) {};
+/*fun4*/int Calcular_Promedio_Estudiante ( Dato * datos , unsigned int id_alumno , char
+* asignatura_a_buscar ) {};
+/*fun5*/int * Calcular_Promedio_Asignatura ( Dato * datos , char * asignatura_a_buscar )
+{};
+/*fun6*/void Listar_Cursos_Estudiante ( Dato * datos , char * asignatura_a_buscar ) {};
+/*fun7*/int * Listar_Reprobados_VTR ( Dato * datos , unsigned short VTR_a_buscar , char *
+asignatura_a_buscar ) {};
+/*fun8*/void Generar_Informe ( Dato * datos ) {};
+
+
+/* menú */
+void Menu(){
+    std::cout << 
+        "1) Agregar un alumno.\n" <<
+        "2) Obtener promedio de un estudiante.\n" << 
+        "3) Obtener por evaluación de una asignatura.\n" <<
+        "4) Obtener los cursos en los que está inscrito un estudiante.\n" <<
+        "5) Obtener los reprobados de un curso con cierto VTR.\n" <<
+        "6) Generar informe por cursos.\n" <<
+        "0) Salir del programa.\n" <<
+        "Ingrese su opción: ";  
+}
+void Mostrar_Datos_Alumno(Dato* datos, int tamanio){
+
+    /*
+    *    Descripción: 
+    *            Imprimir por consola los datos cargados en el parametro 'datos', mostrando los primeros 5 o menos en caso de que 'tamanio' sea menor a 5.
+    *
+    *    Parametros:
+    *            Dato* datos: Puntero/arreglo que contiene los datos a querer mostrar.
+    *            int tamanio: Tamaño del arreglo.
+    *    
+    *    Retorno:
+    *            Función tipo void, no retorna nada.
+    *    
+    */
+    
+    std::cout << std::left 
+                    << std::setw(8) << "ID" 
+                    << std::setw(50) << "NOMBRE" 
+                    << std::setw(12) << "CURSO" 
+                    << std::setw(17) << "FECHA NAC." 
+                    << std::setw(5) << "VTR" 
+                    << std::endl;
+
+    for (int i = 0; i < 5 && i < tamanio; i++) {
+
+        std::cout << std::left
+                    << std::setw(8) << datos[i].Id 
+                    << std::setw(50) << datos[i].Nombre 
+                    << std::setw(12) << datos[i].Curso 
+                    << std::setw(17) << datos[i].Fecha_Nacimiento 
+                    << std::setw(5) << datos[i].VTR 
+                    << std::endl;
+    }
+}
+    return 0;
